@@ -98,11 +98,11 @@
       "tags": ["FastAPI", "Neon", "Cloudinary"]
     },
     {
-      "name": "data-explorer-pharma",
-      "url": "https://github.com/Dhritikrishna123/data-explorer-pharma",
-      "description": "RCSB PDB pipeline to fetch, transform, and export structural data for drug target discovery.",
-      "language": "Python",
-      "tags": ["Python", "Pipeline", "Bioinfo"]
+      "name": "lead_gen_tool",
+      "url": "https://github.com/Dhritikrishna123/lead_gen_tool",
+      "description": "Open-source lead generation platform built for Apertre 3.0 using LLMs and dynamic scraping.",
+      "language": "TypeScript",
+      "tags": ["TypeScript", "LLM", "Scraping"]
     }
   ],
   "links": [

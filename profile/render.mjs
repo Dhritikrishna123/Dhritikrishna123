@@ -278,6 +278,13 @@ function makeSampleData() {
       weeks,
       streaks: { current, currentStart, currentEnd, longest, longestStart, longestEnd },
     },
+    repoStars: { DexiDoc: 1 },
+    recentRepos: [
+      { name: "map_lead", language: "Python", pushedAt: "2026-12-08", stars: 0 },
+      { name: "neetcode-submissions", language: "Python", pushedAt: "2026-11-30", stars: 0 },
+      { name: "GEO-data-pipeline", language: "Python", pushedAt: "2026-11-12", stars: 0 },
+      { name: "ULPF", language: "Python", pushedAt: "2026-11-12", stars: 0 },
+    ],
   };
 }
 
@@ -345,8 +352,8 @@ async function buildAvatarGrid(avatarConfig) {
       const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
       const dist = bgDist(x, y);
       // Center oval bias so facial skin never gets mistakenly dropped as background
-      const nx = (x - 19.5) / 13.0;
-      const ny = (y - 21.5) / 15.0;
+      const nx = (x - 19.0) / 11.8;
+      const ny = (y - 21.5) / 14.5;
       const insideFace = nx * nx + ny * ny < 1.0;
       const isBg = !insideFace && dist < tolerance;
       row.push({ lum, isBg });
@@ -1174,7 +1181,7 @@ async function renderProjectsHeading(config, theme) {
   });
 }
 
-async function renderProjectCard(project, index, theme, mode) {
+async function renderProjectCard(project, index, theme, mode, stars = 0) {
   const W = 630, H = 208;
   const isDark = mode === "dark";
   const descLines = wrapText(project.description, 58, 2);
@@ -1191,6 +1198,14 @@ async function renderProjectCard(project, index, theme, mode) {
     tagX += w + 8;
     return svg;
   });
+
+  // Optional star pill when real data has stars > 0
+  const starBadge = stars > 0
+    ? `<g transform="translate(${W - 148} 30)">
+        <rect x="0" y="0" width="56" height="22" rx="6" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1"/>
+        <text x="28" y="15" text-anchor="middle" font-size="11.5" font-weight="700" fill="${isDark ? theme.scale[4] : theme.scale[3]}">★ ${stars}</text>
+      </g>`
+    : "";
 
   // Decorative 3x3 square motif in top-right
   const motif = [];
@@ -1213,11 +1228,12 @@ async function renderProjectCard(project, index, theme, mode) {
     .pm { animation: pmPop 12s ease-in-out ${delay}s infinite both; }
   `;
 
-  const textUsed = `${project.name} ${project.description} ${project.language} ${tags.join(" ")} ↗`;
+  const textUsed = `${project.name} ${project.description} ${project.language} ${tags.join(" ")} ★ 0123456789`;
 
   const body = `
     <!-- Motif -->
     ${motif.join("")}
+    ${starBadge}
 
     <!-- Title -->
     <rect x="30" y="34" width="12" height="12" rx="3" fill="${theme.scale[3]}"/>
@@ -1281,17 +1297,246 @@ async function renderLinkCard(link, index, theme, mode) {
   });
 }
 
+// ── Fun Divider: Conway's Game of Life Glider Strip (1280x42) ────────────────
+
+async function renderDivider(theme, mode) {
+  const W = 1280, H = 42;
+  const isDark = mode === "dark";
+  const cols = 78;
+  const rows = 3;
+  const cell = 10;
+  const gap = 6;
+  const startX = 20;
+  const startY = 3;
+
+  const rects = [];
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      rects.push(
+        `<rect x="${startX + c * (cell + gap)}" y="${startY + r * (cell + gap)}" width="${cell}" height="${cell}" rx="2.5" fill="${theme.scale[0]}" opacity="${isDark ? 0.5 : 0.7}"/>`
+      );
+    }
+  }
+
+  // Animated glider pattern (5 squares) drifting smoothly across the grid
+  const gliderShape = [
+    [1, 0],
+    [2, 1],
+    [0, 2],
+    [1, 2],
+    [2, 2],
+  ];
+  const gliderSvg = (cls, tx = 0) =>
+    `<g class="${cls}" transform="translate(${tx} ${startY})">${gliderShape
+      .map(
+        ([dx, dy]) =>
+          `<rect x="${dx * (cell + gap)}" y="${dy * (cell + gap)}" width="${cell}" height="${cell}" rx="2.5" fill="${theme.scale[dy === 2 ? 4 : 3]}"/>`
+      )
+      .join("")}</g>`;
+
+  const css = `
+    @keyframes glideA {
+      0% { transform: translateX(-80px) translateY(${startY}px); opacity: 0; }
+      8%, 90% { opacity: 1; }
+      100% { transform: translateX(${W + 20}px) translateY(${startY}px); opacity: 0; }
+    }
+    @keyframes glideB {
+      0% { transform: translateX(${W + 20}px) translateY(${startY}px); opacity: 0; }
+      8%, 90% { opacity: 0.9; }
+      100% { transform: translateX(-80px) translateY(${startY}px); opacity: 0; }
+    }
+    .glider-a { animation: glideA 14s linear infinite; }
+    .glider-b { animation: glideB 18s linear -6s infinite; }
+  `;
+
+  const body = `
+    <clipPath id="divClip"><rect x="12" y="1" width="${W - 24}" height="${H - 2}" rx="12"/></clipPath>
+    <g clip-path="url(#divClip)">
+      ${rects.join("")}
+      ${gliderSvg("glider-a", 240)}
+      ${gliderSvg("glider-b", 960)}
+    </g>
+  `;
+
+  return wrapSvg({
+    width: W,
+    height: H,
+    title: "Contribution square glider divider",
+    css,
+    body,
+    textForFont: " ",
+    theme,
+    weights: [400],
+  });
+}
+
+// ── Card 7b: Live Latest Activity Radar (half width, 630x228) ──────────────
+
+async function renderActivity(config, data, theme, mode) {
+  const W = 630, H = 228;
+  const isDark = mode === "dark";
+  const repos = (data.recentRepos || []).slice(0, 4);
+  let textUsed = "LATEST ACTIVITY Sample data recent pushes 0123456789-";
+
+  const rows = repos.map((r, i) => {
+    const y = 84 + i * 34;
+    const name = r.name.length > 26 ? `${r.name.slice(0, 25)}…` : r.name;
+    const date = r.pushedAt || "—";
+    textUsed += ` ${name} ${r.language} ${date}`;
+    return `
+      <g class="act act-${i}">
+        <rect x="30" y="${y - 9}" width="9" height="9" rx="2" fill="${theme.scale[Math.max(1, 4 - i)]}"/>
+        <text x="50" y="${y}" font-size="14" font-weight="700" fill="${theme.text}">${esc(name)}</text>
+        <text x="415" y="${y}" font-size="12" font-weight="700" fill="${isDark ? theme.scale[4] : theme.scale[3]}">${esc(r.language)}</text>
+        <text x="${W - 30}" y="${y}" text-anchor="end" font-size="12" fill="${theme.muted}">${esc(date)}</text>
+      </g>
+    `;
+  });
+
+  const actRules = repos
+    .map((_, i) => {
+      const s = 6 + i * 6;
+      return `
+        @keyframes act_${i} {
+          0%, ${s}% { opacity: 0.25; }
+          ${s + 8}%, 86% { opacity: 1; }
+          94%, 100% { opacity: 0.25; }
+        }
+        .act-${i} { animation: act_${i} 11s ease-out infinite both; }
+      `;
+    })
+    .join("\n");
+
+  const css = `
+    @keyframes radar {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(1.45); }
+    }
+    .radar-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: radar 2.4s ease-in-out infinite;
+    }
+    ${actRules}
+  `;
+
+  const body = `
+    <rect class="radar-ring" x="30" y="28" width="12" height="12" rx="3" fill="${theme.scale[3]}" opacity="0.5"/>
+    <rect x="32" y="30" width="8" height="8" rx="2" fill="${isDark ? theme.scale[4] : theme.scale[3]}"/>
+    <text x="52" y="38.5" font-size="14" font-weight="700" fill="${theme.text}" letter-spacing="0.06em">LATEST ACTIVITY</text>
+    ${sampleBadge(data.isSample, W - 122, 22, theme)}
+    ${!data.isSample ? `<text x="${W - 30}" y="38.5" text-anchor="end" font-size="11.5" fill="${theme.muted}">recent pushes</text>` : ""}
+    <line x1="30" y1="54" x2="${W - 30}" y2="54" stroke="${theme.border}" stroke-width="1"/>
+    ${rows.join("")}
+  `;
+
+  return wrapSvg({
+    width: W,
+    height: H,
+    title: `${config.fullName} — Latest Activity`,
+    css,
+    body,
+    textForFont: textUsed,
+    theme,
+  });
+}
+
+// ── Card 7c: Coding Pulse / Day-of-Week Rhythm (half width, 630x228) ─────────
+
+async function renderRhythm(config, data, theme, mode) {
+  const W = 630, H = 228;
+  const isDark = mode === "dark";
+  const labels = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const counts = [0, 0, 0, 0, 0, 0, 0];
+
+  for (const week of data.calendar?.weeks || []) {
+    for (const day of week) {
+      const dow = new Date(`${day.date}T00:00:00Z`).getUTCDay();
+      if (!Number.isNaN(dow)) counts[dow] += day.count || 0;
+    }
+  }
+
+  const maxVal = Math.max(1, ...counts);
+  const peakDow = counts.indexOf(maxVal);
+  const maxBlocks = 7;
+  const baseLineY = 178;
+  const blockW = 48;
+  const blockH = 12;
+  const blockGap = 4;
+  const span = (W - 64) / 7;
+
+  let textUsed = `CODING PULSE peak ${labels[peakDow]} Sample data 0123456789 Sun Mon Tue Wed Thu Fri Sat`;
+  const cols = [];
+  const rules = [];
+
+  labels.forEach((lbl, i) => {
+    const cx = 32 + span * i + span / 2;
+    const x = Math.round(cx - blockW / 2);
+    const val = counts[i];
+    const nBlocks = val > 0 ? Math.max(1, Math.round((val / maxVal) * maxBlocks)) : 0;
+    const isPeak = i === peakDow && val > 0;
+    textUsed += ` ${val}`;
+
+    const blocks = [];
+    for (let bi = 0; bi < nBlocks; bi++) {
+      const y = baseLineY - (bi + 1) * (blockH + blockGap);
+      const fill = isPeak ? (isDark ? theme.scale[4] : theme.scale[4]) : theme.scale[Math.min(3, Math.max(1, Math.ceil(((bi + 1) / maxBlocks) * 3)))];
+      const cls = `rh-${i}-${bi}`;
+      blocks.push(
+        `<rect class="${cls}" x="${x}" y="${y}" width="${blockW}" height="${blockH}" rx="3" fill="${fill}"/>`
+      );
+      const s = 4 + i * 3 + bi * 1.3;
+      rules.push(`
+        @keyframes ${cls} {
+          0%, ${s.toFixed(1)}% { opacity: 0.12; }
+          ${(s + 5).toFixed(1)}%, 84% { opacity: 1; }
+          92%, 100% { opacity: 0.12; }
+        }
+        .${cls} { animation: ${cls} 11.5s ease-out infinite both; }
+      `);
+    }
+
+    const numY = baseLineY - nBlocks * (blockH + blockGap) - 7;
+    cols.push(`
+      <g>
+        <text x="${cx}" y="${numY}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${isPeak ? theme.text : theme.muted}">${val}</text>
+        ${blocks.join("")}
+        <text x="${cx}" y="${baseLineY + 20}" text-anchor="middle" font-size="12" font-weight="${isPeak ? 700 : 400}" fill="${isPeak ? (isDark ? theme.scale[4] : theme.scale[3]) : theme.muted}">${lbl}</text>
+      </g>
+    `);
+  });
+
+  const body = `
+    <rect x="30" y="28" width="12" height="12" rx="3" fill="${theme.scale[3]}"/>
+    <text x="50" y="38.5" font-size="14" font-weight="700" fill="${theme.text}" letter-spacing="0.06em">CODING PULSE</text>
+    ${sampleBadge(data.isSample, W - 122, 22, theme)}
+    ${!data.isSample ? `<text x="${W - 30}" y="38.5" text-anchor="end" font-size="11.5" fill="${theme.muted}">peak ${labels[peakDow]}</text>` : ""}
+    ${cols.join("")}
+  `;
+
+  return wrapSvg({
+    width: W,
+    height: H,
+    title: `${config.fullName} — Coding Pulse by day of week`,
+    css: rules.join("\n"),
+    body,
+    textForFont: textUsed,
+    theme,
+  });
+}
+
 // ── Card 9: Footer (git push origin main, 1280x118) ──────────────────────────
 
 async function renderFooter(config, theme, mode) {
-  const W = 1280, H = 118;
+  const W = 1280, H = 132;
   const isDark = mode === "dark";
   const branch = config.branch || "main";
   const totalSq = 36;
   const sqW = 18;
   const sqGap = 5;
   const barX = 36;
-  const barY = 66;
+  const barY = 82;
+  const barWidth = totalSq * (sqW + sqGap) - sqGap;
 
   const squares = [];
   const rules = [];
@@ -1312,20 +1557,49 @@ async function renderFooter(config, theme, mode) {
     `);
   }
 
+  // Cute tiny pixel cat sprite hopping across the top of the progress bar
+  const catColor = isDark ? theme.scale[4] : theme.scale[4];
+  const catSvg = `
+    <g class="pixel-cat" transform="translate(${barX + Math.round(barWidth * 0.48)} ${barY - 16})">
+      <rect x="2" y="0" width="3" height="3" rx="0.5" fill="${catColor}"/>
+      <rect x="11" y="0" width="3" height="3" rx="0.5" fill="${catColor}"/>
+      <rect x="2" y="3" width="12" height="7" rx="1.5" fill="${catColor}"/>
+      <rect x="5" y="5" width="2" height="2" fill="${theme.bg}"/>
+      <rect x="10" y="5" width="2" height="2" fill="${theme.bg}"/>
+      <rect x="0" y="6" width="3" height="2.5" rx="0.8" fill="${theme.scale[3]}"/>
+      <rect x="3" y="10" width="3" height="3" rx="0.5" fill="${theme.scale[3]}"/>
+      <rect x="10" y="10" width="3" height="3" rx="0.5" fill="${theme.scale[3]}"/>
+    </g>
+  `;
+
   rules.push(`
     @keyframes ftOk {
       0%, 46% { opacity: 0; }
       52%, 84% { opacity: 1; }
       92%, 100% { opacity: 0; }
     }
+    @keyframes blinkCur {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    @keyframes catRun {
+      0%, 3% { transform: translate(${barX}px, ${barY - 16}px); }
+      23% { transform: translate(${barX + Math.round(barWidth * 0.48)}px, ${barY - 22}px); }
+      44%, 84% { transform: translate(${barX + barWidth - 16}px, ${barY - 16}px); }
+      92%, 100% { transform: translate(${barX}px, ${barY - 16}px); }
+    }
     .ft-ok { animation: ftOk 11s ease-out infinite both; }
+    .ft-cur { animation: blinkCur 1.1s steps(1) infinite; }
+    .pixel-cat { animation: catRun 11s ease-in-out infinite both; }
   `);
 
   const textUsed = `$ git push origin ${branch} Everything up-to-date ${config.motto} ✓`;
 
   const body = `
     <text x="36" y="44" font-size="16" font-weight="700" fill="${theme.text}">$ git push origin ${esc(branch)}</text>
+    <rect class="ft-cur" x="258" y="30" width="9" height="17" rx="1.5" fill="${isDark ? theme.scale[4] : theme.scale[3]}"/>
     <text x="${W - 36}" y="44" text-anchor="end" font-size="12.5" fill="${theme.muted}">${esc(config.motto)}</text>
+    ${catSvg}
     ${squares.join("")}
     <g class="ft-ok">
       <text x="${barX + totalSq * (sqW + sqGap) + 18}" y="${barY + 11.5}" font-size="14.5" font-weight="700" fill="${isDark ? theme.scale[4] : theme.scale[3]}">✓ Everything up-to-date</text>
@@ -1382,6 +1656,15 @@ ${pictureBlock("languages", `${config.fullName} top programming languages`, "49%
 <br/>
 
 ${pictureBlock("streak", `${config.fullName} contribution graph and streak`, "100%")}
+
+<br/>
+
+${pictureBlock("activity", `${config.fullName} latest repository activity`, "49%")}
+${pictureBlock("rhythm", `${config.fullName} weekly coding pulse`, "49%")}
+
+<br/>
+
+${pictureBlock("divider", "Animated square glider divider", "100%")}
 
 <br/>
 
@@ -1450,6 +1733,11 @@ function buildPreviewHtml(config) {
       ${card("languages", "49%")}
     </div>
     ${card("streak")}
+    <div class="pair">
+      ${card("activity", "49%")}
+      ${card("rhythm", "49%")}
+    </div>
+    ${card("divider")}
     ${card("projects-heading")}
     <div class="pair">
       ${card("project-0", "49%")}
@@ -1513,12 +1801,16 @@ async function main() {
       ["stats", await renderStats(config, data, theme, mode)],
       ["languages", await renderLanguages(config, data, theme, mode)],
       ["streak", await renderStreak(config, data, theme, mode)],
+      ["activity", await renderActivity(config, data, theme, mode)],
+      ["rhythm", await renderRhythm(config, data, theme, mode)],
+      ["divider", await renderDivider(theme, mode)],
       ["projects-heading", await renderProjectsHeading(config, theme)],
       ["footer", await renderFooter(config, theme, mode)],
     ];
 
     for (const [i, p] of (config.projects || []).slice(0, 4).entries()) {
-      outputs.push([`project-${i}`, await renderProjectCard(p, i, theme, mode)]);
+      const stars = data.repoStars?.[p.name] || 0;
+      outputs.push([`project-${i}`, await renderProjectCard(p, i, theme, mode, stars)]);
     }
     for (const [i, l] of (config.links || []).slice(0, 4).entries()) {
       outputs.push([`link-${i}`, await renderLinkCard(l, i, theme, mode)]);

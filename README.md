@@ -46,6 +46,27 @@
 <br/>
 
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/activity-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/activity-light.svg" />
+  <img alt="Dhritikrishna Tripathi latest repository activity" src="profile/cards/activity-light.svg" width="49%" />
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/rhythm-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/rhythm-light.svg" />
+  <img alt="Dhritikrishna Tripathi weekly coding pulse" src="profile/cards/rhythm-light.svg" width="49%" />
+</picture>
+
+<br/>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/divider-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/divider-light.svg" />
+  <img alt="Animated square glider divider" src="profile/cards/divider-light.svg" width="100%" />
+</picture>
+
+<br/>
+
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-heading-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/projects-heading-light.svg" />
   <img alt="Selected Projects" src="profile/cards/projects-heading-light.svg" width="100%" />
@@ -67,10 +88,10 @@
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-2-light.svg" />
   <img alt="snaplink: URL shortener with custom Open Graph social previews built with FastAPI, Neon, and Cloudinary." src="profile/cards/project-2-light.svg" width="49%" />
 </picture></a>
-<a href="https://github.com/Dhritikrishna123/data-explorer-pharma"><picture>
+<a href="https://github.com/Dhritikrishna123/lead_gen_tool"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-3-light.svg" />
-  <img alt="data-explorer-pharma: RCSB PDB pipeline to fetch, transform, and export structural data for drug target discovery." src="profile/cards/project-3-light.svg" width="49%" />
+  <img alt="lead_gen_tool: Open-source lead generation platform built for Apertre 3.0 using LLMs and dynamic scraping." src="profile/cards/project-3-light.svg" width="49%" />
 </picture></a>
 
 <br/>

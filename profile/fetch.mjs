@@ -20,7 +20,14 @@ query($login: String!) {
       totalCount
       nodes {
         name
+        url
         stargazerCount
+        updatedAt
+        pushedAt
+        primaryLanguage {
+          name
+          color
+        }
         languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
           edges {
             size
@@ -152,6 +159,21 @@ async function main() {
 
   const repos = user.repositories.nodes ?? [];
   const totalStars = repos.reduce((sum, r) => sum + (r.stargazerCount || 0), 0);
+  const repoStars = {};
+  for (const r of repos) {
+    repoStars[r.name] = r.stargazerCount || 0;
+  }
+  const recentRepos = [...repos]
+    .filter((r) => r.name !== username)
+    .sort((a, b) => new Date(b.pushedAt || b.updatedAt) - new Date(a.pushedAt || a.updatedAt))
+    .slice(0, 4)
+    .map((r) => ({
+      name: r.name,
+      url: r.url,
+      language: r.primaryLanguage?.name || "Code",
+      pushedAt: (r.pushedAt || r.updatedAt || "").slice(0, 10),
+      stars: r.stargazerCount || 0,
+    }));
 
   const langMap = new Map();
   for (const repo of repos) {
@@ -198,6 +220,8 @@ async function main() {
       followers: user.followers?.totalCount || 0,
     },
     languages,
+    repoStars,
+    recentRepos,
     calendar: {
       totalContributions: cc.contributionCalendar.totalContributions || 0,
       weeks,
