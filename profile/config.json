@@ -1,0 +1,134 @@
+{
+  "username": "Dhritikrishna123",
+  "fullName": "Dhritikrishna Tripathi",
+  "shortName": "DHRITI",
+  "role": "BTech CSE Student | Python Dev",
+  "location": "India",
+  "motto": "Build while you learn. Help someone along the way.",
+  "branch": "main",
+  "avatar": {
+    "path": "profile/avatar.jpg",
+    "crop": {
+      "left": 0.25,
+      "top": 0.17,
+      "width": 0.50,
+      "height": 0.50
+    },
+    "bgTolerance": 0.21,
+    "bgSoftness": 0.08,
+    "invertInDark": true
+  },
+  "theme": {
+    "accentName": "blue",
+    "light": {
+      "bg": "#F2F6FC",
+      "surface": "#E8F0FA",
+      "border": "#D2DFEE",
+      "text": "#0B1526",
+      "muted": "#526580",
+      "scale": ["#E3ECF7", "#BED7FA", "#6BA4F5", "#2563EB", "#10327A"],
+      "avatarScale": ["#E3ECF7", "#CBE0FB", "#9AC3F7", "#5B9BF2", "#2563EB", "#1846A8", "#0C214D"]
+    },
+    "dark": {
+      "bg": "#080D16",
+      "surface": "#0E1626",
+      "border": "#1B2A42",
+      "text": "#F0F5FC",
+      "muted": "#8298B8",
+      "scale": ["#101A2B", "#14305E", "#1D4FA8", "#3B82F6", "#7CC0FF"],
+      "avatarScale": ["#101A2B", "#102242", "#173A73", "#1F55B0", "#3B82F6", "#78B8FF", "#DCEBFF"]
+    }
+  },
+  "about": [
+    {
+      "message": "building map_lead & snaplink automation tools",
+      "date": "2026-12"
+    },
+    {
+      "message": "exploring data pipelines & offline-first Python apps",
+      "date": "2026-08"
+    },
+    {
+      "message": "shipping FastAPI, Django, Flask & Selenium projects",
+      "date": "2025-11"
+    },
+    {
+      "message": "build while you learn. help someone along the way.",
+      "date": "2024-08"
+    }
+  ],
+  "stack": [
+    { "name": "Python", "slug": "python" },
+    { "name": "C", "slug": "c" },
+    { "name": "C++", "slug": "cplusplus" },
+    { "name": "FastAPI", "slug": "fastapi" },
+    { "name": "Flask", "slug": "flask" },
+    { "name": "Django", "slug": "django" },
+    { "name": "Selenium", "slug": "selenium" },
+    { "name": "TypeScript", "slug": "typescript" },
+    { "name": "JavaScript", "slug": "javascript" },
+    { "name": "HTML5", "slug": "html5" },
+    { "name": "CSS3", "slug": "css" },
+    { "name": "PostgreSQL", "slug": "postgresql" },
+    { "name": "SQLite", "slug": "sqlite" },
+    { "name": "Docker", "slug": "docker" },
+    { "name": "Git", "slug": "git" },
+    { "name": "Linux", "slug": "linux" }
+  ],
+  "projects": [
+    {
+      "name": "DexiDoc",
+      "url": "https://github.com/Dhritikrishna123/DexiDoc",
+      "description": "Offline-first local document assistant that indexes, finds, and operates on files with privacy by default.",
+      "language": "Python",
+      "tags": ["Python", "CLI", "Privacy"]
+    },
+    {
+      "name": "map_lead",
+      "url": "https://github.com/Dhritikrishna123/map_lead",
+      "description": "CLI tool to discover local businesses missing a dedicated website or running a broken one.",
+      "language": "Python",
+      "tags": ["Python", "CLI", "Automation"]
+    },
+    {
+      "name": "snaplink",
+      "url": "https://github.com/Dhritikrishna123/snaplink",
+      "description": "URL shortener with custom Open Graph social previews built with FastAPI, Neon, and Cloudinary.",
+      "language": "Python",
+      "tags": ["FastAPI", "Neon", "Cloudinary"]
+    },
+    {
+      "name": "data-explorer-pharma",
+      "url": "https://github.com/Dhritikrishna123/data-explorer-pharma",
+      "description": "RCSB PDB pipeline to fetch, transform, and export structural data for drug target discovery.",
+      "language": "Python",
+      "tags": ["Python", "Pipeline", "Bioinfo"]
+    }
+  ],
+  "links": [
+    {
+      "label": "LinkedIn",
+      "handle": "/in/dhritikrishna123",
+      "url": "https://www.linkedin.com/in/dhritikrishna123/",
+      "slug": "linkedin"
+    },
+    {
+      "label": "GitHub",
+      "handle": "@Dhritikrishna123",
+      "url": "https://github.com/Dhritikrishna123",
+      "slug": "github"
+    },
+    {
+      "label": "Instagram",
+      "handle": "@dhritikrishnat",
+      "url": "https://www.instagram.com/dhritikrishnat/",
+      "slug": "instagram"
+    },
+    {
+      "label": "Email",
+      "handle": "dhritikrishnat@gmail.com",
+      "url": "mailto:dhritikrishnat@gmail.com",
+      "slug": "gmail"
+    }
+  ]
+}

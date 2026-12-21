@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="208" viewBox="0 0 630 208" role="img" aria-label="map_lead — CLI tool to discover local businesses missing a dedicated website or running a broken one.">
+  <title>map_lead — CLI tool to discover local businesses missing a dedicated website or running a broken one.</title>
+  <style>
+    @font-face{font-family:'JBMono';font-style:normal;font-weight:400;font-display:block;src:url('data:font/woff2;base64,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') format('woff2');}
+@font-face{font-family:'JBMono';font-style:normal;font-weight:700;font-display:block;src:url('data:font/woff2;base64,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') format('woff2');}
+    svg { font-family: 'JBMono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    text { font-family: 'JBMono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .mono { font-family: 'JBMono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    
+    @keyframes pmPop {
+      0%, 8% { opacity: 0.2; }
+      20%, 84% { opacity: 1; }
+      92%, 100% { opacity: 0.2; }
+    }
+    .pm { animation: pmPop 12s ease-in-out 0.18s infinite both; }
+  
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        stroke-dashoffset: 0 !important;
+      }
+      .anim-ghost { opacity: 0 !important; }
+    }
+  </style>
+  <rect x="0.75" y="0.75" width="628.5" height="206.5" rx="18" fill="#080D16" stroke="#1B2A42" stroke-width="1.5"/>
+  
+    <!-- Motif -->
+    <rect class="pm pm-0" x="554" y="28" width="10" height="10" rx="2.5" fill="#14305E"/><rect class="pm pm-1" x="568" y="28" width="10" height="10" rx="2.5" fill="#3B82F6"/><rect class="pm pm-2" x="582" y="28" width="10" height="10" rx="2.5" fill="#1D4FA8"/><rect class="pm pm-3" x="554" y="42" width="10" height="10" rx="2.5" fill="#101A2B"/><rect class="pm pm-4" x="568" y="42" width="10" height="10" rx="2.5" fill="#7CC0FF"/><rect class="pm pm-5" x="582" y="42" width="10" height="10" rx="2.5" fill="#14305E"/><rect class="pm pm-6" x="554" y="56" width="10" height="10" rx="2.5" fill="#1D4FA8"/><rect class="pm pm-7" x="568" y="56" width="10" height="10" rx="2.5" fill="#14305E"/><rect class="pm pm-8" x="582" y="56" width="10" height="10" rx="2.5" fill="#3B82F6"/>
+
+    <!-- Title -->
+    <rect x="30" y="34" width="12" height="12" rx="3" fill="#3B82F6"/>
+    <text x="52" y="45" font-size="20" font-weight="700" fill="#F0F5FC">map_lead</text>
+
+    <!-- Description -->
+    <text x="30" y="88" font-size="14" fill="#8298B8">CLI tool to discover local businesses missing a dedicated</text><text x="30" y="113" font-size="14" fill="#8298B8">website or running a broken one.</text>
+
+    <!-- Bottom bar -->
+    <line x1="30" y1="140" x2="600" y2="140" stroke="#1B2A42" stroke-width="1"/>
+    <circle cx="38" cy="168" r="5" fill="#7CC0FF"/>
+    <text x="50" y="172" font-size="12.5" font-weight="700" fill="#F0F5FC">Python</text>
+    
+      <rect x="128" y="156" width="71" height="24" rx="6" fill="#0E1626" stroke="#1B2A42" stroke-width="1"/>
+      <text x="163.6" y="172" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8298B8">Python</text>
+    
+      <rect x="207.2" y="156" width="54" height="24" rx="6" fill="#0E1626" stroke="#1B2A42" stroke-width="1"/>
+      <text x="234.2" y="172" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8298B8">CLI</text>
+    
+      <rect x="269.2" y="156" width="104" height="24" rx="6" fill="#0E1626" stroke="#1B2A42" stroke-width="1"/>
+      <text x="321.2" y="172" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8298B8">Automation</text>
+    
+  
+</svg>

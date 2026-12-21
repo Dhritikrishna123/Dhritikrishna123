@@ -1,50 +1,107 @@
 <div align="center">
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=0,17,18,19,20&height=250&section=header&text=Dhritikrishna%20Tripathi&fontSize=45&fontColor=fff&animation=twinkling&fontAlignY=38&desc=BTech%20CSE%20Student%20|%20Python%20Dev&descAlignY=58&descAlign=50&descSize=18"/>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg" />
+  <img alt="Dhritikrishna Tripathi — BTech CSE Student | Python Dev" src="profile/cards/header-light.svg" width="100%" />
+</picture>
 
+<br/>
 
-<p align="center">
-  <a href="https://www.linkedin.com/in/dhritikrishna123/" target="_blank">
-    <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
-  </a>
-  <a href="https://github.com/Dhritikrishna123" target="_blank">
-    <img src="https://img.shields.io/badge/GitHub-000000?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/>
-  </a>
-  <a href="https://www.instagram.com/dhritikrishnat/" target="_blank">
-    <img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"/>
-  </a>
-  <a href="mailto:dhritikrishnat@gmail.com" target="_blank">
-    <img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/>
-  </a>
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/about-light.svg" />
+  <img alt="About Dhritikrishna Tripathi as git log commits" src="profile/cards/about-light.svg" width="100%" />
+</picture>
 
-</div>
+<br/>
 
-<img width="100%" src="https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png"/>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/stack-light.svg" />
+  <img alt="Dhritikrishna Tripathi tech stack" src="profile/cards/stack-light.svg" width="100%" />
+</picture>
 
-## 💻 Tech Stack
+<br/>
 
-<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg" />
+  <img alt="Dhritikrishna Tripathi GitHub statistics" src="profile/cards/stats-light.svg" width="49%" />
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg" />
+  <img alt="Dhritikrishna Tripathi top programming languages" src="profile/cards/languages-light.svg" width="49%" />
+</picture>
 
-<img src="https://img.shields.io/badge/Python-8B5CF6?style=for-the-badge&logo=python&logoColor=white&labelColor=000000" alt="Python"/>
-<img src="https://img.shields.io/badge/C-3B82F6?style=for-the-badge&logo=c&logoColor=white&labelColor=000000" alt="C"/>
-<img src="https://img.shields.io/badge/C++-3B82F6?style=for-the-badge&logo=cplusplus&logoColor=white&labelColor=000000" alt="C++"/>
-<img src="https://img.shields.io/badge/Selenium-8B5CF6?style=for-the-badge&logo=selenium&logoColor=white&labelColor=000000" alt="Selenium"/>
-<img src="https://img.shields.io/badge/FastAPI-00FFFF?style=for-the-badge&logo=fastapi&logoColor=black&labelColor=000000" alt="FastAPI"/>
-<img src="https://img.shields.io/badge/Flask-8B5CF6?style=for-the-badge&logo=flask&logoColor=white&labelColor=000000" alt="Flask"/>
-<img src="https://img.shields.io/badge/Django-3B82F6?style=for-the-badge&logo=django&logoColor=white&labelColor=000000" alt="Django"/>
+<br/>
 
-<br>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg" />
+  <img alt="Dhritikrishna Tripathi contribution graph and streak" src="profile/cards/streak-light.svg" width="100%" />
+</picture>
 
+<br/>
 
-</div>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-heading-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/projects-heading-light.svg" />
+  <img alt="Selected Projects" src="profile/cards/projects-heading-light.svg" width="100%" />
+</picture>
 
-<div align="center">
+<a href="https://github.com/Dhritikrishna123/DexiDoc"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-0-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-0-light.svg" />
+  <img alt="DexiDoc: Offline-first local document assistant that indexes, finds, and operates on files with privacy by default." src="profile/cards/project-0-light.svg" width="49%" />
+</picture></a>
+<a href="https://github.com/Dhritikrishna123/map_lead"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-1-light.svg" />
+  <img alt="map_lead: CLI tool to discover local businesses missing a dedicated website or running a broken one." src="profile/cards/project-1-light.svg" width="49%" />
+</picture></a>
 
-**💭 "Build while you learn. Help someone along the way."**
+<a href="https://github.com/Dhritikrishna123/snaplink"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-2-light.svg" />
+  <img alt="snaplink: URL shortener with custom Open Graph social previews built with FastAPI, Neon, and Cloudinary." src="profile/cards/project-2-light.svg" width="49%" />
+</picture></a>
+<a href="https://github.com/Dhritikrishna123/data-explorer-pharma"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-3-light.svg" />
+  <img alt="data-explorer-pharma: RCSB PDB pipeline to fetch, transform, and export structural data for drug target discovery." src="profile/cards/project-3-light.svg" width="49%" />
+</picture></a>
 
-<img src="https://komarev.com/ghpvc/?username=Dhritikrishna123&color=3B82F6&style=for-the-badge&label=Profile+Views" alt="Profile Views"/>
+<br/>
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=0,17,18,19,20&height=100&section=footer"/>
+<a href="https://www.linkedin.com/in/dhritikrishna123/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-0-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-0-light.svg" />
+  <img alt="LinkedIn (/in/dhritikrishna123)" src="profile/cards/link-0-light.svg" width="23%" />
+</picture></a>
+<a href="https://github.com/Dhritikrishna123"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-1-light.svg" />
+  <img alt="GitHub (@Dhritikrishna123)" src="profile/cards/link-1-light.svg" width="23%" />
+</picture></a>
+<a href="https://www.instagram.com/dhritikrishnat/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-2-light.svg" />
+  <img alt="Instagram (@dhritikrishnat)" src="profile/cards/link-2-light.svg" width="23%" />
+</picture></a>
+<a href="mailto:dhritikrishnat@gmail.com"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-3-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-3-light.svg" />
+  <img alt="Email (dhritikrishnat@gmail.com)" src="profile/cards/link-3-light.svg" width="23%" />
+</picture></a>
+
+<br/>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/footer-light.svg" />
+  <img alt="git push origin main — Everything up-to-date" src="profile/cards/footer-light.svg" width="100%" />
+</picture>
 
 </div>
