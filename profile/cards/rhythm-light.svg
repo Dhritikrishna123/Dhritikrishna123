@@ -199,14 +199,6 @@
         .rh-5-2 { animation: rh-5-2 11.5s ease-out infinite both; }
       
 
-        @keyframes rh-5-3 {
-          0%, 22.9% { opacity: 0.12; }
-          27.9%, 84% { opacity: 1; }
-          92%, 100% { opacity: 0.12; }
-        }
-        .rh-5-3 { animation: rh-5-3 11.5s ease-out infinite both; }
-      
-
         @keyframes rh-6-0 {
           0%, 22.0% { opacity: 0.12; }
           27.0%, 84% { opacity: 1; }
@@ -273,14 +265,14 @@
       </g>
     
       <g>
-        <text x="395.8571428571429" y="59" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0B1526">89</text>
+        <text x="395.8571428571429" y="59" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0B1526">91</text>
         <rect class="rh-4-0" x="372" y="162" width="48" height="12" rx="3" fill="#10327A"/><rect class="rh-4-1" x="372" y="146" width="48" height="12" rx="3" fill="#10327A"/><rect class="rh-4-2" x="372" y="130" width="48" height="12" rx="3" fill="#10327A"/><rect class="rh-4-3" x="372" y="114" width="48" height="12" rx="3" fill="#10327A"/><rect class="rh-4-4" x="372" y="98" width="48" height="12" rx="3" fill="#10327A"/><rect class="rh-4-5" x="372" y="82" width="48" height="12" rx="3" fill="#10327A"/><rect class="rh-4-6" x="372" y="66" width="48" height="12" rx="3" fill="#10327A"/>
         <text x="395.8571428571429" y="198" text-anchor="middle" font-size="12" font-weight="700" fill="#2563EB">Thu</text>
       </g>
     
       <g>
-        <text x="476.7142857142858" y="107" text-anchor="middle" font-size="11.5" font-weight="700" fill="#526580">45</text>
-        <rect class="rh-5-0" x="453" y="162" width="48" height="12" rx="3" fill="#BED7FA"/><rect class="rh-5-1" x="453" y="146" width="48" height="12" rx="3" fill="#BED7FA"/><rect class="rh-5-2" x="453" y="130" width="48" height="12" rx="3" fill="#6BA4F5"/><rect class="rh-5-3" x="453" y="114" width="48" height="12" rx="3" fill="#6BA4F5"/>
+        <text x="476.7142857142858" y="123" text-anchor="middle" font-size="11.5" font-weight="700" fill="#526580">45</text>
+        <rect class="rh-5-0" x="453" y="162" width="48" height="12" rx="3" fill="#BED7FA"/><rect class="rh-5-1" x="453" y="146" width="48" height="12" rx="3" fill="#BED7FA"/><rect class="rh-5-2" x="453" y="130" width="48" height="12" rx="3" fill="#6BA4F5"/>
         <text x="476.7142857142858" y="198" text-anchor="middle" font-size="12" font-weight="400" fill="#526580">Fri</text>
       </g>
     
